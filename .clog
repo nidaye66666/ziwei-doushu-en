@@ -1,0 +1,32 @@
+#!CLOG v1|紫微斗数英文免费站
+# 给 Claude 看的施工日志
+
+[PHASE]
+build — 免费版验证部署(2026-12-13 立项)
+
+[DONE]
+- 需求/选型前置结论:部署 Renhuai123/ziwei-doushu 开源排盘引擎(21k star,MIT)到 Vercel 免费档,验证英文市场对紫微斗数的需求
+- 源码获取+build 验证完成(CodeBuddy 执行,2026-12-13 00:52 验收):gh api tarball 通道(直连 github.com 被墙),26.5MB 4 秒;npm install 国内源 30 秒;build 一次通过 37/37 静态页,路由含 /chart /knowledge /library /sitemap.xml
+- fork 已建:nidaye66666/ziwei-doushu(上游 Renhuai123/ziwei-doushu)
+- 授权已核:代码 MIT、数据集 CC BY 4.0(可商用可翻译,须标注来源;倪师《天纪》原话引用部分 CC BY-NC-SA 禁商用,翻译时跳过);古籍公有领域
+- 代码勘察:排盘纯本地计算(iztro 库),pg/ioredis 依赖实际零引用,无数据库硬依赖;@vercel/analytics 已内置
+- 商业模式评估已交付:免费版=花 0 元验证需求;收费门后置;付费期需升 Vercel Pro 或迁 Cloudflare Pages;Stripe 路线=美国 LLC+Wise(暂缓)
+
+[TEST]
+- 2026-12-13 00:52 CodeBuddy 构建验证:build 通过(Next 16.4.6,27 秒,37/37 页),无修复;台账已✅
+
+[BUGS_OPEN]
+无
+
+[FILES]
+- (待 clone)Renhuai123/ziwei-doushu fork
+
+[GOTCHAS]
+- 占卜类是支付行业 high-risk 类目,Stripe 风控严;网站话术必须「entertainment game」定位,禁用恐吓式营销词
+- Vercel Hobby 档条款非商业用途,免费引流期可用,收费必须升档或迁走
+- 新域名 Google 收录慢(1-2 周),前期数据差别急下结论
+
+[NEXT]
+- 部署路线定稿:Cloudflare Pages(2026-12-13 00:59 定)——Vercel 被 SNI 阻断(hosts 无效),本机无代理通道,已放弃 Vercel
+- 授权方式已改:老板明早在 dash.cloudflare.com 创建限权 API Token(Edit Cloudflare Workers/Pages 模板)贴给瓦工→ wrangler CLI 部署;OAuth 浏览器流程已弃用(dash 网页凌晨加载不动,本地 curl 实测 302 通但慢)
+- 上线后:改英文界面第一版、提交 sitemap、验证 @vercel/analytics 数据可见
