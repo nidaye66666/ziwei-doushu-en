@@ -8,11 +8,14 @@ build — 免费版验证部署(2026-12-13 立项)
 - 需求/选型前置结论:部署 Renhuai123/ziwei-doushu 开源排盘引擎(21k star,MIT)到 Vercel 免费档,验证英文市场对紫微斗数的需求
 - 源码获取+build 验证完成(CodeBuddy 执行,2026-12-13 00:52 验收):gh api tarball 通道(直连 github.com 被墙),26.5MB 4 秒;npm install 国内源 30 秒;build 一次通过 37/37 静态页,路由含 /chart /knowledge /library /sitemap.xml
 - fork 已建:nidaye66666/ziwei-doushu(上游 Renhuai123/ziwei-doushu)
+- 英文界面第一版完成+git 仓重建(2026-12-13 01:20):tarball 无 .git 故 git init 重来,首提交 b78e90e(5537 文件,node_modules 未入库)
+- 待翻译缺口:lib/ 内古籍/13维解读正文/倪师原话(显示层仅术语级替换)——深度内容英文化是下一期工程
 - 授权已核:代码 MIT、数据集 CC BY 4.0(可商用可翻译,须标注来源;倪师《天纪》原话引用部分 CC BY-NC-SA 禁商用,翻译时跳过);古籍公有领域
 - 代码勘察:排盘纯本地计算(iztro 库),pg/ioredis 依赖实际零引用,无数据库硬依赖;@vercel/analytics 已内置
 - 商业模式评估已交付:免费版=花 0 元验证需求;收费门后置;付费期需升 Vercel Pro 或迁 Cloudflare Pages;Stripe 路线=美国 LLC+Wise(暂缓)
 
 [TEST]
+- 2026-12-13 01:16 CodeBuddy 英文翻译夜班验收✅:29 文件 690 文案全英,术语表 195 条(docs/translation-terms.md,拼音方案,一词一译),显示层 i18n.ts 术语替换不动 lib/ 红线,首页中文残留 0,build+tsc 双过;倪师原话引用按授权要求未翻译
 - 2026-12-13 00:52 CodeBuddy 构建验证:build 通过(Next 16.4.6,27 秒,37/37 页),无修复;台账已✅
 
 [BUGS_OPEN]

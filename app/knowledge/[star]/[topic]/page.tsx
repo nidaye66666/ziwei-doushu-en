@@ -33,6 +33,11 @@ export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const routes = getAllKnowledgeRoutes();
+  if (routes.length === 0) {
+    // 上游开源版论断内容库为占位版(内容不在开源范围),知识库路由为空;
+    // GitHub Pages 静态导出要求至少一条,返回占位组合由 notFound() 兜底 404
+    return [{ star: 'placeholder', topic: 'placeholder' }];
+  }
   return routes.map(r => ({ star: r.slug, topic: r.topic }));
 }
 
