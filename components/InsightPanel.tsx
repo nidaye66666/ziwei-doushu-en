@@ -187,6 +187,11 @@ export default function InsightPanel({ chart, selectedPalace, selectedSiHua }: I
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
+  // The open-source edition ships no AI backend and GitHub Pages is static,
+  // so the panel shows a graceful "Coming Soon" notice instead of calling a
+  // nonexistent /api/interpret endpoint. Set to false when a backend exists.
+  const [comingSoon, setComingSoon] = useState(true);
+  const comingSoonRef = useRef(true);
   const [activeTopic, setActiveTopic] = useState<string>('overview');
   const messagesRef = useRef<Message[]>([]); 7
   const loadingRef = useRef(false);
@@ -305,9 +310,11 @@ Concrete actionable advice based on this transformation.`;
           } catch { /* skip */ }
         }
       }
-    } catch (e) {
-      const missing = e instanceof Error && e.message === 'api-missing';
-      setMessages(prev => [...prev, { role: 'assistant', content: missing ? 'The open-source edition does not include the AI interpretation endpoint (/api/interpret); you need to implement it yourself — see the README "Quick Start". Charting itself needs no API key.' : 'Interpretation failed. Please try again later.' }]);
+    } catch {
+      // No AI backend in this build — keep the neutral placeholder instead of
+      // surfacing a failed-request error.
+      comingSoonRef.current = true;
+      setComingSoon(true);
     } finally {
       setLoading(false);
       loadingRef.current = false;
@@ -315,7 +322,7 @@ Concrete actionable advice based on this transformation.`;
   };
 
   const sendMessage = (text: string, hidden = false) => {
-    if (!text.trim() || loadingRef.current) return;
+    if (!text.trim() || loadingRef.current || comingSoonRef.current) return;
     loadingRef.current = true;
     setLoading(true);
 
@@ -344,7 +351,7 @@ Concrete actionable advice based on this transformation.`;
     <div className="flex flex-col h-[min(44rem,80dvh)] min-h-0 min-w-0 rounded-xl overflow-hidden card-glass">
 
       {/* ── Topic buttons ── */}
-      <div className="flex-shrink-0 px-2 pt-2.5 pb-2" style={{ borderBottom: '1px solid var(--t-border)' }}>
+      <div className="flex-shrink-0 px-2 pt-2.5 pb-2" style={{ borderBottom: '1px solid var(--t-border)', display: comingSoon ? 'none' : undefined }}>
         <div className="grid grid-cols-6 gap-1">
           {TOPICS.map(t => {
             const isActive = activeTopic === t.key;
@@ -370,8 +377,21 @@ Concrete actionable advice based on this transformation.`;
       {/* ── Messages ── */}
       <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-4 min-h-0">
 
+        {/* Graceful placeholder — no AI backend in the open-source / static build */}
+        {comingSoon && (
+          <div className="flex flex-col items-center justify-center h-full text-center px-2">
+            <div className="text-4xl mb-4" style={{ color: 'var(--t-gold)', opacity: 0.25 }}>✦</div>
+            <p className="text-[13px] font-medium mb-2" style={{ color: 'var(--t-gold)' }}>
+              AI Interpretation — Coming Soon
+            </p>
+            <p className="text-[11px] leading-relaxed max-w-[15rem]" style={{ color: 'var(--t-faint)' }}>
+              Chart reading works fully offline. AI insights are on the way.
+            </p>
+          </div>
+        )}
+
         {/* Loading state before first message */}
-        {messages.length === 0 && (
+        {messages.length === 0 && !comingSoon && (
           <div className="flex flex-col items-center justify-center h-full text-center">
             <div className="text-4xl mb-3" style={{ color: 'var(--t-gold)', opacity: 0.1 }}>✦</div>
             <p className="text-[10px] animate-pulse" style={{ color: 'var(--t-faint)' }}>Generating destiny reading…</p>
@@ -426,7 +446,7 @@ Concrete actionable advice based on this transformation.`;
       </div>
 
       {/* ── Input ── */}
-      <div className="flex-shrink-0 px-3 pb-3 pt-2" style={{ borderTop: '1px solid var(--t-border)' }}>
+      <div className="flex-shrink-0 px-3 pb-3 pt-2" style={{ borderTop: '1px solid var(--t-border)', display: comingSoon ? 'none' : undefined }}>
         <div className="flex gap-2">
           <input
             type="text"

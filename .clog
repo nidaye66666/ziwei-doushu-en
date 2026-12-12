@@ -2,7 +2,7 @@
 # 给 Claude 看的施工日志
 
 [PHASE]
-build — 免费版验证部署(2026-12-13 立项)
+build — 已上线,验证流量中(2026-12-13 01:30 部署完成)
 
 [DONE]
 - 需求/选型前置结论:部署 Renhuai123/ziwei-doushu 开源排盘引擎(21k star,MIT)到 Vercel 免费档,验证英文市场对紫微斗数的需求
@@ -10,11 +10,15 @@ build — 免费版验证部署(2026-12-13 立项)
 - fork 已建:nidaye66666/ziwei-doushu(上游 Renhuai123/ziwei-doushu)
 - 英文界面第一版完成+git 仓重建(2026-12-13 01:20):tarball 无 .git 故 git init 重来,首提交 b78e90e(5537 文件,node_modules 未入库)
 - 待翻译缺口:lib/ 内古籍/13维解读正文/倪师原话(显示层仅术语级替换)——深度内容英文化是下一期工程
+- **已上线(2026-12-13 01:30)**:https://nidaye66666.github.io/ziwei-doushu-en/ — GitHub Pages + Actions 云端构建
+- 部署路线最终定案:Vercel 弃用(SNI 阻断)→ Cloudflare 弃用(dash 网页凌晨打不开)→ **GitHub Pages**(零老板操作,SSH:443 push 通道打通,静态导出适配 4 处改动)
+- GitHub 新仓:nidaye66666/ziwei-doushu-en(public,master 分支,5 提交)
 - 授权已核:代码 MIT、数据集 CC BY 4.0(可商用可翻译,须标注来源;倪师《天纪》原话引用部分 CC BY-NC-SA 禁商用,翻译时跳过);古籍公有领域
 - 代码勘察:排盘纯本地计算(iztro 库),pg/ioredis 依赖实际零引用,无数据库硬依赖;@vercel/analytics 已内置
 - 商业模式评估已交付:免费版=花 0 元验证需求;收费门后置;付费期需升 Vercel Pro 或迁 Cloudflare Pages;Stripe 路线=美国 LLC+Wise(暂缓)
 
 [TEST]
+- 2026-12-13 01:30 部署验证:首页/chart/sitemap/heming 全 200,标题英文正常;Actions 构建 success(仅 Node20 弃用警告,无害)
 - 2026-12-13 01:16 CodeBuddy 英文翻译夜班验收✅:29 文件 690 文案全英,术语表 195 条(docs/translation-terms.md,拼音方案,一词一译),显示层 i18n.ts 术语替换不动 lib/ 红线,首页中文残留 0,build+tsc 双过;倪师原话引用按授权要求未翻译
 - 2026-12-13 00:52 CodeBuddy 构建验证:build 通过(Next 16.4.6,27 秒,37/37 页),无修复;台账已✅
 
@@ -30,6 +34,8 @@ build — 免费版验证部署(2026-12-13 立项)
 - 新域名 Google 收录慢(1-2 周),前期数据差别急下结论
 
 [NEXT]
-- 部署路线定稿:Cloudflare Pages(2026-12-13 00:59 定)——Vercel 被 SNI 阻断(hosts 无效),本机无代理通道,已放弃 Vercel
-- 授权方式已改:老板明早在 dash.cloudflare.com 创建限权 API Token(Edit Cloudflare Workers/Pages 模板)贴给瓦工→ wrangler CLI 部署;OAuth 浏览器流程已弃用(dash 网页凌晨加载不动,本地 curl 实测 302 通但慢)
-- 上线后:改英文界面第一版、提交 sitemap、验证 @vercel/analytics 数据可见
+- 流量验证:观察 GitHub Pages 内置流量数据或加 GA4/umami(仓库 Insights→Traffic 可看访问量,老板也可看)
+- 提交 Google Search Console(需要老板 Google 账号授权或验证域名)——加快收录
+- 英文 SEO:首页关键词密度、backlink 建设(Reddit/占星论坛种子流量)
+- 深度内容英文化(古籍正文/13维解读)是下一期工程,验证期不做
+- 收费门后置:流量验证通过才考虑(Paddle 过渡→ Stripe+美国LLC)
